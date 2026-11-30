@@ -90,7 +90,7 @@ def construir_mensaje(persona):
         f"Hola {persona['nombre']},\n\n"
         "hoy te corresponde realizar la descarga y actualizacion del ACA,.\n\n"
         "Muchas gracias por tu colaboracion 😀\n"
-        "PD:Recuerda Segundo bloque V/P/T05 y Primer bloque V/P/T06 \n"
+        "PD:Recuerda Segundo bloque V/P/T05, Primer bloque V/P/T06 y 2027A 🙃 \n"
     )
     return asunto, cuerpo
 
