@@ -84,13 +84,12 @@ def calcular_turno(personas, festivos):
 
 
 def construir_mensaje(persona):
-    asunto = "Recordatorio: descarga y actualizacion del ACA"
+    asunto = "Recordatorio: descarga y actualizacion del acta"
 
     cuerpo = (
         f"Hola {persona['nombre']},\n\n"
-        "hoy te corresponde realizar la descarga y actualizacion del ACA,.\n\n"
-        "Muchas gracias por tu colaboracion 😀\n"
-        "PD:Recuerda Segundo bloque V/P/T05, Primer bloque V/P/T06 y 2027A , Ademas 27ES1🙃 \n"
+        "hoy te corresponde realizar la descarga y actualizacion del acta.\n\n"
+        "Muchas gracias por tu colaboracion :)\n"
     )
     return asunto, cuerpo
 
@@ -160,7 +159,18 @@ def main():
     festivos = cargar_festivos()
     modo = os.environ.get("MODO", "rotacion").strip().lower()
 
-    if modo == "todos":
+    if modo == "persona":
+        # Modo manual: envia solo a la persona elegida (por nombre o correo).
+        buscada = os.environ.get("PERSONA", "").strip().lower()
+        coincidencias = [
+            p for p in personas
+            if buscada in (p["nombre"].lower(), p["correo"].lower())
+        ]
+        if not coincidencias:
+            raise ValueError(f"No encontre a '{buscada}' en personas.json")
+        print(f"MODO=persona -> enviando solo a {coincidencias[0]['nombre']}")
+        enviar_a_persona(coincidencias[0])
+    elif modo == "todos":
         # Modo de prueba: envia el recordatorio a TODAS las personas de la lista,
         # sin importar si hoy es festivo (para poder probar cualquier dia).
         print(f"MODO=todos -> enviando a las {len(personas)} personas de la lista")
