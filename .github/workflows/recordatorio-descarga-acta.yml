@@ -8,13 +8,30 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "todos = prueba enviando a TODA la lista | rotacion = solo la persona del turno de hoy"
+        description: "rotacion = turno de hoy | todos = toda la lista (prueba) | persona = solo la persona elegida abajo"
         required: true
         default: "rotacion"
         type: choice
         options:
           - rotacion
           - todos
+          - persona
+      persona:
+        description: "Solo se usa si modo = persona"
+        required: false
+        type: choice
+        options:
+          - Gillyam German Martinez Bernal
+          - Angela Rocio Camargo Puerto
+          - William Estrada Santis
+          - Elkin Ignacio Rodriguez Carrero
+          - Johana Alfonsina Caicedo Osorio
+          - Laura Daniela Gomez Arenas
+          - Andres Camilo Vasquez Blanco
+          - Heidy Johanna Quiroga Aguilar
+          - Cristian Felipe Galindo Acero
+          - Julio Andres Pamplona Llanos
+          - Maira Alejandra Doncel Largo
 
 jobs:
   enviar-recordatorio:
@@ -39,4 +56,5 @@ jobs:
           GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
           FECHA_INICIO_ROTACION: "2026-08-06"
           MODO: ${{ github.event.inputs.modo || 'rotacion' }}
+          PERSONA: ${{ github.event.inputs.persona }}
         run: python scripts/enviar_recordatorio.py
