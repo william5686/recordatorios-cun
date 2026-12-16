@@ -21,7 +21,9 @@ on:
         required: false
         type: choice
         options:
+          - Santiago Andres Peña Garnica
           - Gillyam German Martinez Bernal
+          - Julian David Ochoa
           - Angela Rocio Camargo Puerto
           - William Estrada Santis
           - Elkin Ignacio Rodriguez Carrero
@@ -31,7 +33,6 @@ on:
           - Heidy Johanna Quiroga Aguilar
           - Cristian Felipe Galindo Acero
           - Julio Andres Pamplona Llanos
-          - Maira Alejandra Doncel Largo
 
 jobs:
   enviar-recordatorio:
